@@ -1,0 +1,35 @@
+name: PipFeed article to Markdown
+description: Turn article URLs into Markdown files with front matter, using your own PipFeed key.
+author: Inducive AI
+branding:
+  icon: file-text
+  color: blue
+inputs:
+  api-key:
+    description: Your api.market key with a PipFeed plan. Pass it from a secret.
+    required: true
+  urls:
+    description: Article URLs, one per line.
+  urls-file:
+    description: Path to a file in your repository with one article URL per line.
+  output-dir:
+    description: Folder for the Markdown files.
+    default: articles
+  overwrite:
+    description: Set to true to read links again that already have a file. Each read is one API call.
+    default: 'false'
+  fail-on-error:
+    description: Set to true to fail the step when any link fails. The step always fails when no link succeeds.
+    default: 'false'
+outputs:
+  files:
+    description: Paths of the files written in this run, one per line.
+  saved:
+    description: Number of files written.
+  skipped:
+    description: Number of links that already had a file.
+  failed:
+    description: Number of links that could not be saved.
+runs:
+  using: node24
+  main: src/index.js
