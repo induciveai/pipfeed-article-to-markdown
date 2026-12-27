@@ -86,7 +86,7 @@ To read links typed by hand, pass them as `urls`:
 
 ## Cost and limits
 
-- Each link read is one PipFeed call, including a link that fails.
+- Each link read is one PipFeed call. api.market does not charge a call that ends in an error (any 4xx or 5xx); a reply with no article text still counts.
 - Free trial: 500 calls, once, for 7 days, no card. Paid plans from $4.99 a month for 5,000 calls. The [listing page](https://api.market/store/pipfeed/parse) has the current plans.
 - It reads public articles whose text is in the page. It does not get past logins, paywalls or bot checks. A link that fails shows as a warning with the reason, and the others are still saved.
 - Check a file before you rely on it: a cookie notice or bot check can come back as if it were the article.

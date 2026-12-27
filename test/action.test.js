@@ -132,6 +132,14 @@ test('a successful run never prints the key', async () => {
   assert.doesNotMatch(run.log, /good-key/);
 });
 
+test('a key with a line break fails before any call and is never printed', async () => {
+  const run = await runAction({ 'api-key': 'fake-first\nfake-second', urls: 'https://example.com/ok' });
+  assert.equal(run.status, 1);
+  assert.deepEqual(run.calls, []);
+  assert.doesNotMatch(run.log, /fake-first|fake-second/);
+  assert.match(run.log, /api-key has spaces or line breaks/);
+});
+
 test('missing key or URLs fail with a plain message', async () => {
   assert.match((await runAction({ 'api-key': '', urls: 'https://example.com/ok' })).log, /api-key is empty/);
   assert.match((await runAction({})).log, /No URLs/);

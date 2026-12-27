@@ -22,6 +22,7 @@ async function save(url, target, apiKey) {
 async function run() {
   const apiKey = input('api-key');
   if (!apiKey) return fail('api-key is empty. Pass your api.market key from a secret.');
+  if (!/^[\x21-\x7e]+$/.test(apiKey)) return fail('api-key has spaces or line breaks. Store only the key in the secret.');
 
   const urls = requestedUrls();
   if (!urls.length) return fail('No URLs. Set urls or urls-file.');
